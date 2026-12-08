@@ -1,13 +1,16 @@
 'use client'
 
 import { useState } from 'react'
+import backdrop from "@/app/components/SubpageBackdrop.module.css";
 
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+  const [submitError, setSubmitError] = useState(false)
 
   if (submitted) {
     return (
-      <main className="min-h-screen bg-[#050816] text-white flex items-center justify-center">
+      <main className={`min-h-screen bg-[#050816] text-white flex items-center justify-center ${backdrop.subpage}`}>
         <div className="max-w-2xl text-center px-6">
           <div className="text-7xl mb-6">✅</div>
 
@@ -35,7 +38,7 @@ export default function ContactPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#050816] text-white">
+    <main className={`min-h-screen bg-[#050816] text-white ${backdrop.subpage}`}>
 
       <section className="border-b border-cyan-400/10">
         <div className="max-w-7xl mx-auto px-6 py-24">
@@ -69,8 +72,12 @@ export default function ContactPage() {
             <div className="rounded-3xl border border-cyan-400/10 bg-[#0b1229]/80 p-8">
 
               <h2 className="text-3xl font-black">
-                提交服务需求
+                获取报价
               </h2>
+
+              <p className="mt-4 text-gray-300 leading-7">
+                不确定需要哪项服务？把现场需求告诉我们，我们会协助确认合适的服务方案。
+              </p>
 
               <form
                 className="mt-8 space-y-5"
@@ -79,20 +86,25 @@ export default function ContactPage() {
 
                   const form = e.currentTarget
                   const formData = new FormData(form)
+                  setSubmitting(true)
+                  setSubmitError(false)
 
-                  const response = await fetch(
-                    'https://formspree.io/f/xpqeajow',
-                    {
+                  try {
+                    const response = await fetch('https://formspree.io/f/xpqeajow', {
                       method: 'POST',
                       body: formData,
-                      headers: {
-                        Accept: 'application/json',
-                      },
-                    }
-                  )
+                      headers: { Accept: 'application/json' },
+                    })
 
-                  if (response.ok) {
-                    setSubmitted(true)
+                    if (response.ok) {
+                      setSubmitted(true)
+                    } else {
+                      setSubmitError(true)
+                    }
+                  } catch {
+                    setSubmitError(true)
+                  } finally {
+                    setSubmitting(false)
                   }
                 }}
               >
@@ -145,7 +157,7 @@ export default function ContactPage() {
                 >
                   <option>普通</option>
                   <option>紧急</option>
-                  <option>非常紧急（2小时内）</option>
+                  <option>非常紧急</option>
                 </select>
 
                 <textarea
@@ -158,10 +170,17 @@ export default function ContactPage() {
 
                 <button
                   type="submit"
+                  disabled={submitting}
                   className="w-full bg-cyan-400 text-black font-bold py-4 rounded-xl hover:bg-cyan-300 transition"
                 >
-                  提交服务请求
+                  {submitting ? '正在提交…' : '获取报价'}
                 </button>
+
+                {submitError && (
+                  <p role="alert" className="text-sm text-red-300">
+                    提交失败，请重试或通过电子邮件联系我们。
+                  </p>
+                )}
 
               </form>
 

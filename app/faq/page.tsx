@@ -1,3 +1,12 @@
+import backdrop from "@/app/components/SubpageBackdrop.module.css";
+import { pageMetadata, StructuredData } from "@/app/seo";
+
+export const metadata = pageMetadata({
+  title: "Remote Hands FAQ | FastLink Remote",
+  description: "Answers about Remote Hands, Smart Hands, response times, supported data centers and GPU server deployment in Silicon Valley.",
+  path: "/faq", otherPath: "/zh/faq", locale: "en",
+});
+
 export default function FAQPage() {
   const faqs = [
     {
@@ -10,7 +19,7 @@ export default function FAQPage() {
     },
     {
       q: "How Fast Can You Respond?",
-      a: "For emergency requests, our average response time is approximately 30 minutes within our Silicon Valley coverage area.",
+      a: "Arrival timing depends on site access, task scope and engineer availability. Contact us to confirm scheduling; 24/7 emergency support is available for urgent requests.",
     },
     {
       q: "Which Data Centers Do You Support?",
@@ -35,7 +44,8 @@ export default function FAQPage() {
   ];
 
   return (
-    <main className="min-h-screen bg-[#050816] text-white">
+    <main className={`min-h-screen bg-[#050816] text-white ${backdrop.subpage}`}>
+      <StructuredData data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }} />
 
       <section className="border-b border-cyan-400/10">
         <div className="max-w-6xl mx-auto px-6 py-24">

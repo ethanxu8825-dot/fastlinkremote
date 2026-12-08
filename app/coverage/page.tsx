@@ -1,29 +1,39 @@
+import backdrop from "@/app/components/SubpageBackdrop.module.css";
+import { pageMetadata } from "@/app/seo";
+
+export const metadata = pageMetadata({
+  title: "Silicon Valley Data Center Coverage | FastLink Remote",
+  description: "On-site Remote Hands and Smart Hands support across San Jose, Santa Clara, Sunnyvale, Milpitas and the Silicon Valley area.",
+  path: "/coverage", otherPath: "/zh/coverage", locale: "en",
+  keywords: ["San Jose Remote Hands", "Silicon Valley data center support", "on-site data center support"],
+});
+
 export default function CoveragePage() {
   const locations = [
     {
       city: "San Jose",
-      desc: "Fast response support across major San Jose data centers.",
+      desc: "San Jose is a core Silicon Valley data center market. FastLink supports facilities in the city and surrounding area with on-site engineering services.",
       facilities: ["QTS", "Digital Realty", "Colocation Facilities"],
     },
     {
       city: "Santa Clara",
-      desc: "The heart of Silicon Valley data center operations.",
+      desc: "Santa Clara is home to a concentration of data center and infrastructure facilities and is a key part of FastLink's Silicon Valley coverage area.",
       facilities: ["Equinix SV1", "SV5", "SV8", "SV10"],
     },
     {
       city: "Milpitas",
-      desc: "Support for network, cloud and enterprise deployments.",
+      desc: "Milpitas connects San Jose with the East Bay and is an important part of FastLink's Bay Area on-site support coverage.",
       facilities: ["Carrier Hotels", "Enterprise Facilities"],
     },
     {
       city: "Sunnyvale",
-      desc: "AI, GPU and hyperscale infrastructure support.",
+      desc: "Sunnyvale sits in the heart of Silicon Valley, with nearby data center locations where FastLink can coordinate on-site support.",
       facilities: ["Equinix", "Digital Realty", "Private Facilities"],
     },
   ];
 
   const advantages = [
-    "30 Minute Average Response",
+    "Photo Documentation",
     "7x24 Emergency Support",
     "Chinese & English Communication",
     "Local Silicon Valley Engineer",
@@ -32,10 +42,10 @@ export default function CoveragePage() {
   ];
 
   return (
-    <main className="min-h-screen bg-[#050816] text-white">
+    <main className={`min-h-screen text-white ${backdrop.page}`}>
 
       {/* Hero */}
-      <section className="border-b border-cyan-400/10">
+      <section className={`border-b border-cyan-400/10 ${backdrop.hero} ${backdrop.coverageHero}`}>
 
         <div className="max-w-7xl mx-auto px-6 py-24">
 
@@ -61,7 +71,7 @@ export default function CoveragePage() {
       </section>
 
       {/* Coverage Grid */}
-      <section>
+      <section className={backdrop.sectionEdge}>
 
         <div className="max-w-7xl mx-auto px-6 py-20">
 
@@ -167,13 +177,13 @@ export default function CoveragePage() {
 
           <div className="mt-12 flex flex-wrap justify-center gap-6">
 
-            <button className="bg-cyan-400 text-black px-8 py-4 rounded-2xl font-bold hover:bg-cyan-300 transition">
-              Submit Ticket
-            </button>
+            <a href="/contact" className="bg-cyan-400 text-black px-8 py-4 rounded-2xl font-bold hover:bg-cyan-300 transition">
+              Get a Quote
+            </a>
 
-            <button className="border border-cyan-400/20 px-8 py-4 rounded-2xl hover:bg-white/5 transition">
-              Contact Us
-            </button>
+            <a href="/services" className="border border-cyan-400/20 px-8 py-4 rounded-2xl hover:bg-white/5 transition">
+              View Services
+            </a>
 
           </div>
 

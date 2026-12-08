@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="stream" x1="495" y1="352" x2="1200" y2="352" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1682cf" stop-opacity="0"/>
+      <stop offset=".35" stop-color="#278de6" stop-opacity=".5"/>
+      <stop offset=".72" stop-color="#43c9f7" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#2589db" stop-opacity=".27"/>
+    </linearGradient>
+    <radialGradient id="spill">
+      <stop stop-color="#1aa9e8" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#1376c7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="1040" cy="339" rx="255" ry="205" fill="url(#spill)" opacity=".65"/>
+  <g stroke="url(#stream)" stroke-linecap="round" fill="none">
+    <path d="M465 313C660 318 786 335 861 316S1021 152 1205 4" stroke-width="18" opacity=".12"/>
+    <path d="M470 392C658 382 782 360 861 381S1025 542 1203 699" stroke-width="18" opacity=".1"/>
+    <path d="M470 312C660 318 784 335 861 316S1022 148 1205 2" stroke-width="1.6"/>
+    <path d="M480 328C661 330 784 340 864 325S1033 187 1205 62" stroke-width="1.1" opacity=".68"/>
+    <path d="M489 345C669 346 791 345 870 340S1044 230 1204 126" stroke-width="1.4" opacity=".82"/>
+    <path d="M489 365C668 362 790 352 869 363S1042 466 1203 567" stroke-width="1.2" opacity=".78"/>
+    <path d="M478 381C660 374 786 357 861 377S1033 510 1203 631" stroke-width="1" opacity=".62"/>
+    <path d="M469 394C658 382 782 360 861 381S1025 542 1203 699" stroke-width="1.5"/>
+  </g>
+  <g stroke="#5acfff" stroke-linejoin="round" stroke-width="1.6" fill="#126cad" fill-opacity=".1">
+    <path d="m988 256 13-8 13 8v15l-13 8-13-8z" opacity=".83"/>
+    <path d="m1072 201 9-5 9 5v11l-9 5-9-5z" opacity=".54"/>
+    <path d="m1055 443 11-6 11 6v13l-11 6-11-6z" opacity=".62"/>
+    <path d="m1135 490 8-5 8 5v9l-8 5-8-5z" opacity=".42"/>
+    <path d="m918 340 5-3 5 3v6l-5 3-5-3z" opacity=".5"/>
+  </g>
+  <g fill="#60d6ff">
+    <circle cx="817" cy="319" r="2" opacity=".62"/>
+    <circle cx="883" cy="304" r="1.2" opacity=".42"/>
+    <circle cx="945" cy="289" r="2.7" opacity=".68"/>
+    <circle cx="1027" cy="235" r="1.6" opacity=".45"/>
+    <circle cx="1094" cy="177" r="2.1" opacity=".36"/>
+    <circle cx="872" cy="376" r="1.5" opacity=".48"/>
+    <circle cx="967" cy="414" r="2.3" opacity=".52"/>
+    <circle cx="1035" cy="475" r="1.2" opacity=".35"/>
+    <circle cx="1120" cy="533" r="2" opacity=".43"/>
+  </g>
+</svg>

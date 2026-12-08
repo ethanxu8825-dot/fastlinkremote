@@ -1,0 +1,179 @@
+.visual {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  background: #020914;
+}
+
+.image {
+  object-fit: cover;
+  object-position: center;
+  visibility: hidden;
+}
+
+.imageActive {
+  visibility: visible;
+}
+
+.rack {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 6.8%;
+  display: grid;
+  width: 92%;
+  height: 25%;
+  grid-template-columns: 15.3% 16.5% 15.4% 15.5% 15.5% 14%;
+  column-gap: 1.44%;
+}
+
+.slot {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  place-items: center;
+  outline: none;
+}
+
+.slotLabel {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  color: #f5f9ff;
+  font-size: clamp(0.7rem, 1.1vw, 1.08rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  text-align: center;
+  text-shadow: 0 2px 8px #000, 0 0 12px rgb(39 190 255 / 0.35);
+  transform: translate3d(-50%, -50%, 0);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.slot:nth-child(4) .slotLabel {
+  font-size: clamp(0.62rem, 0.98vw, 0.98rem);
+  letter-spacing: 0.015em;
+}
+
+.slot:focus-visible {
+  outline: 2px solid rgb(255 255 255 / 0.85);
+  outline-offset: -2px;
+}
+
+@media (min-width: 1024px) and (any-hover: hover) and (any-pointer: fine) {
+  .rack {
+    left: 0;
+    display: block;
+    width: 100%;
+  }
+
+  .slot {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+  }
+
+  .slot:nth-child(1) {
+    left: 6.9%;
+    width: 13.1%;
+  }
+
+  .slot:nth-child(2) {
+    left: 21%;
+    width: 13.4%;
+  }
+
+  .slot:nth-child(3) {
+    left: 35.8%;
+    width: 12.6%;
+  }
+
+  .slot:nth-child(4) {
+    left: 50%;
+    width: 13.2%;
+  }
+
+  .slot:nth-child(5) {
+    left: 64.4%;
+    width: 13.3%;
+  }
+
+  .slot:nth-child(6) {
+    left: 79%;
+    width: 13.3%;
+  }
+
+}
+
+@media (min-width: 1024px) {
+  .slotLabel {
+    top: var(--default-label-y, 50%);
+    left: var(--default-label-x, 50%);
+  }
+
+  .slotActive .slotLabel {
+    top: var(--active-label-y, var(--default-label-y, 50%));
+    left: var(--active-label-x, var(--default-label-x, 50%));
+  }
+}
+
+@media (max-width: 1023px) {
+  .rack {
+    top: 62%;
+    left: 50%;
+    width: min(90%, 46rem);
+    height: auto;
+    padding: 0.6rem;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.5rem;
+    border: 1px solid rgb(82 168 208 / 0.32);
+    border-radius: 0.9rem;
+    background: rgb(2 11 23 / 0.88);
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.28);
+    transform: translateX(-50%);
+  }
+
+  .slot {
+    min-height: 3rem;
+    padding: 0.35rem;
+    border: 1px solid rgb(91 169 205 / 0.3);
+    border-radius: 0.5rem;
+    background: rgb(12 32 52 / 0.82);
+  }
+
+  .slotLabel,
+  .slot:nth-child(4) .slotLabel {
+    position: static;
+    font-size: 0.8rem;
+    letter-spacing: 0.01em;
+    line-height: 1.25;
+    transform: none;
+    white-space: normal;
+  }
+
+  .slot:focus-visible {
+    outline-offset: 2px;
+  }
+}
+
+@media (max-width: 760px) {
+  .image {
+    object-position: 53% center;
+  }
+
+  .rack {
+    top: 60%;
+    width: calc(100% - 1.5rem);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .slotLabel,
+  .slot:nth-child(4) .slotLabel {
+    font-size: clamp(0.75rem, 3vw, 0.9rem);
+  }
+}

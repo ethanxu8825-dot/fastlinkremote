@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import backdrop from "@/app/components/SubpageBackdrop.module.css";
+import { StructuredData, siteUrl, socialImage } from "@/app/seo";
 import {
   ButtonLink,
   Container,
@@ -38,9 +40,11 @@ export const metadata: Metadata = {
     siteName: "FastLink Remote",
     locale: "en_US",
     type: "website",
+    images: [socialImage],
   },
   twitter: {
     card: "summary_large_image",
+    images: [socialImage],
     title: "GPU Deployment Services in Silicon Valley | FastLink Remote",
     description:
       "Professional GPU server deployment, rack installation, power verification and structured cabling services for AI infrastructure.",
@@ -48,7 +52,7 @@ export const metadata: Metadata = {
 };
 
 const heroStats = [
-  { label: "Typical Response", value: "30 Minutes" },
+  { label: "Engineer Support", value: "Local" },
   { label: "Coverage", value: "Silicon Valley" },
   { label: "Emergency Support", value: "24/7" },
   { label: "Photo Documentation", value: "Included" },
@@ -68,7 +72,7 @@ const advantages = [
     desc: "Clear rack, cabling and equipment photos help remote teams verify completed work.",
   },
   {
-    title: "30 Minute Response",
+    title: "Local Coordination",
     desc: "Fast coordination for urgent GPU deployment requests across Silicon Valley.",
   },
 ];
@@ -312,7 +316,8 @@ function CheckIcon() {
 
 export default function GpuDeploymentPage() {
   return (
-    <main className="min-h-screen overflow-hidden bg-page text-primary-text">
+    <main className={`min-h-screen overflow-hidden bg-page text-primary-text ${backdrop.subpage}`}>
+      <StructuredData data={{ "@context": "https://schema.org", "@type": "Service", name: "GPU Deployment Services", description: metadata.description, provider: { "@type": "Organization", name: "FastLink Remote", url: siteUrl }, areaServed: "Silicon Valley, California", url: `${siteUrl}/services/gpu-deployment` }} />
       <section className="relative border-b border-border">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,#00d9ff22,transparent_34%),radial-gradient(circle_at_bottom_right,#155e7526,transparent_34%)]" />
         <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-cyan-300/40 to-transparent" />
@@ -342,7 +347,7 @@ export default function GpuDeploymentPage() {
               <ButtonLink
                 href="/contact"
               >
-                Request GPU Deployment
+                Get a Quote
               </ButtonLink>
 
               <ButtonLink
@@ -511,7 +516,7 @@ export default function GpuDeploymentPage() {
                 variant="secondary"
                 className="mt-7 min-h-0 border-0 p-0 focus-visible:ring-offset-surface"
               >
-                Learn More <span className="ml-2">-&gt;</span>
+                Request Service <span className="ml-2">-&gt;</span>
               </ButtonLink>
             </ContentCard>
           ))}
@@ -641,9 +646,9 @@ export default function GpuDeploymentPage() {
       <CtaSection
         title="Ready to Deploy Your GPU Infrastructure?"
         description="FastLink Remote provides professional GPU deployment support for AI servers, high-density racks, structured cabling and production data center handoff."
-        supplemental="Typical response within 30 minutes."
+        supplemental="Contact us to confirm availability and scheduling."
         actions={
-          <ButtonLink href="/contact">Request GPU Deployment</ButtonLink>
+          <ButtonLink href="/contact">Get a Quote</ButtonLink>
         }
       />
     </main>

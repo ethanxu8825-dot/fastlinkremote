@@ -1,3 +1,9 @@
+import backdrop from "@/app/components/SubpageBackdrop.module.css";
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { robots: { index: false, follow: true } };
+
 type Params = Promise<{ slug: string }>;
 
 const articles: Record<
@@ -70,16 +76,10 @@ export default async function ArticlePage({
 
   const article = articles[slug];
 
-  if (!article) {
-    return (
-      <main className="min-h-screen bg-[#050816] text-white flex items-center justify-center">
-        <h1 className="text-4xl font-bold">Article Not Found</h1>
-      </main>
-    );
-  }
+  if (!article) notFound();
 
   return (
-    <main className="min-h-screen bg-[#050816] text-white">
+    <main className={`min-h-screen bg-[#050816] text-white ${backdrop.subpage}`}>
 
       <article className="max-w-4xl mx-auto px-6 pt-32 pb-20">
 
@@ -112,10 +112,10 @@ export default async function ArticlePage({
           </p>
 
           <a
-            href="/contact"
+            href="/zh/contact"
             className="inline-block mt-8 bg-cyan-400 text-black px-8 py-4 rounded-2xl font-bold"
           >
-            Submit Ticket
+            获取报价
           </a>
 
         </div>

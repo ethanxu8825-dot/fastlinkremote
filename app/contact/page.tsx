@@ -2,12 +2,15 @@
 
 import Link from "next/link";
 import { useState } from 'react'
+import backdrop from "@/app/components/SubpageBackdrop.module.css";
 
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+  const [submitError, setSubmitError] = useState(false)
   if (submitted) {
   return (
-    <main className="min-h-screen bg-[#050816] text-white flex items-center justify-center">
+    <main className={`min-h-screen bg-[#050816] text-white flex items-center justify-center ${backdrop.subpage}`}>
 
       <div className="max-w-2xl text-center px-6">
 
@@ -28,7 +31,7 @@ export default function ContactPage() {
         </p>
 
         <Link
-          href="/"
+          href="/en"
           className="inline-block mt-10 bg-cyan-400 text-black px-8 py-4 rounded-2xl font-bold"
         >
           Return Home
@@ -40,7 +43,7 @@ export default function ContactPage() {
   )
 }
   return (
-    <main className="min-h-screen bg-[#050816] text-white">
+    <main className={`min-h-screen bg-[#050816] text-white ${backdrop.subpage}`}>
 
       {/* Hero */}
       <section className="border-b border-cyan-400/10">
@@ -80,8 +83,12 @@ export default function ContactPage() {
 <div className="rounded-3xl border border-cyan-400/10 bg-[#0b1229]/80 p-8">
 
   <h2 className="text-3xl font-black">
-    Submit A Request
+    Request a Quote
   </h2>
+
+  <p className="mt-4 text-gray-300 leading-7">
+    Not sure what service you need? Send us the details and we’ll help determine the right onsite support.
+  </p>
 
   <form
   className="mt-8 space-y-5"
@@ -92,20 +99,25 @@ export default function ContactPage() {
     const form = e.currentTarget
 
     const formData = new FormData(form)
+    setSubmitting(true)
+    setSubmitError(false)
 
-    const response = await fetch(
-      'https://formspree.io/f/xpqeajow',
-      {
+    try {
+      const response = await fetch('https://formspree.io/f/xpqeajow', {
         method: 'POST',
         body: formData,
-        headers: {
-          Accept: 'application/json',
-        },
-      }
-    )
+        headers: { Accept: 'application/json' },
+      })
 
-    if (response.ok) {
-      setSubmitted(true)
+      if (response.ok) {
+        setSubmitted(true)
+      } else {
+        setSubmitError(true)
+      }
+    } catch {
+      setSubmitError(true)
+    } finally {
+      setSubmitting(false)
     }
 
   }}
@@ -159,7 +171,7 @@ export default function ContactPage() {
     >
       <option>Normal</option>
       <option>Urgent</option>
-      <option>Emergency (&lt; 2 Hours)</option>
+      <option>Emergency</option>
     </select>
 
     <textarea
@@ -172,10 +184,17 @@ export default function ContactPage() {
 
     <button
       type="submit"
+      disabled={submitting}
       className="w-full bg-cyan-400 text-black font-bold py-4 rounded-xl hover:bg-cyan-300 transition"
     >
-      Submit Request
+      {submitting ? 'Submitting…' : 'Request a Quote'}
     </button>
+
+    {submitError && (
+      <p role="alert" className="text-sm text-red-300">
+        We couldn’t send your request. Please try again or contact us by email.
+      </p>
+    )}
 
   </form>
 
@@ -199,7 +218,6 @@ export default function ContactPage() {
                     </h3>
 
                     <p className="mt-2 text-gray-300">
-                      {/* sales@fastlinkremote.com*/}
                       ethanxu8825@gmail.com
                     </p>
 

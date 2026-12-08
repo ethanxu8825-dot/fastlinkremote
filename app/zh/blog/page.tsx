@@ -1,29 +1,38 @@
+import backdrop from "@/app/components/SubpageBackdrop.module.css";
+import { pageMetadata } from "@/app/seo";
+
+export const metadata = pageMetadata({
+  title: "美国机房运维资源中心 | FastLink Remote",
+  description: "了解美国数据中心 Remote Hands、服务器上下架、GPU 部署与设备收货发货的实用知识。",
+  path: "/zh/blog", otherPath: "/blog", locale: "zh",
+});
+
 export default function ChineseBlogPage() {
   const posts = [
     {
-      title: "美国机房设备上架（Rack & Stack）完整指南",
-      desc: "了解服务器上架、机柜规划、供电连接及最佳实践。",
-      href: "/blog/rack-and-stack-guide",
+      title: "如何选择硅谷 Remote Hands 服务（英文）",
+      desc: "了解现场支持服务范围和供应商评估要点；文章目前为英文。",
+      href: "/blog/HTFRMT",
     },
     {
-      title: "GPU服务器部署流程详解",
-      desc: "AI服务器安装、GPU集群部署及现场验证流程。",
-      href: "/blog/gpu-server-deployment",
+      title: "GPU 服务器部署注意事项（英文）",
+      desc: "了解供电、散热、布线与部署验证要点；文章目前为英文。",
+      href: "/blog/gpu-deployment-best-practices",
     },
     {
-      title: "Remote Hands 与 Smart Hands 的区别",
-      desc: "了解两种机房现场服务模式及适用场景。",
+      title: "Remote Hands 与 Smart Hands 的区别（英文）",
+      desc: "了解两种机房现场服务模式及适用场景；文章目前为英文。",
       href: "/blog/remote-hands-vs-smart-hands",
     },
     {
-      title: "美国机房收货验货注意事项",
-      desc: "设备签收、开箱检查、拍照记录与库存管理。",
+      title: "美国机房收货验货注意事项（英文）",
+      desc: "设备签收、开箱检查、拍照记录与库存管理；文章目前为英文。",
       href: "/blog/receiving-shipping-checklist",
     },
   ]
 
   return (
-    <main className="min-h-screen bg-[#050816] text-white">
+    <main className={`min-h-screen bg-[#050816] text-white ${backdrop.subpage}`}>
 
       <section className="border-b border-cyan-400/10">
         <div className="max-w-7xl mx-auto px-6 py-24">

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import backdrop from "@/app/components/SubpageBackdrop.module.css";
 
 export const metadata: Metadata = {
   title:
@@ -17,10 +18,12 @@ export const metadata: Metadata = {
     "receiving and shipping",
     "gpu deployment",
   ],
+  alternates: { canonical: "/blog/HTFRMT" },
+  robots: { index: false, follow: true },
 };
 export default function ArticlePage() {
   return (
-    <main className="min-h-screen bg-[#050816] text-white">
+    <main className={`min-h-screen bg-[#050816] text-white ${backdrop.subpage}`}>
 
       <article className="max-w-4xl mx-auto px-6 py-20">
 
@@ -86,7 +89,7 @@ export default function ArticlePage() {
           </h2>
 
           <ul className="list-disc ml-8 space-y-2">
-            <li>30 Minute Average Response</li>
+            <li>Local On-Site Coordination</li>
             <li>7x24 Emergency Support</li>
             <li>Chinese & English Support</li>
             <li>Local Silicon Valley Presence</li>
@@ -105,15 +108,15 @@ export default function ArticlePage() {
             Remote Hands and Smart Hands services.
           </p>
 
-          <div className="mt-8 flex gap-4">
+          <div className="mt-8 flex flex-wrap gap-4">
 
-            <button className="bg-cyan-400 text-black px-8 py-4 rounded-2xl font-bold">
-              Submit Ticket
-            </button>
+            <a href="/zh/contact" className="bg-cyan-400 text-black px-8 py-4 rounded-2xl font-bold">
+              获取报价
+            </a>
 
-            <button className="border border-cyan-400/20 px-8 py-4 rounded-2xl">
-              Contact Us
-            </button>
+            <a href="/zh/services" className="border border-cyan-400/20 px-8 py-4 rounded-2xl">
+              查看服务
+            </a>
 
           </div>
 

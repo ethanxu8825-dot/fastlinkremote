@@ -1,8 +1,11 @@
 import Script from "next/script";
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "./components/Header";
+import Footer from "./components/Footer";
+import { StructuredData, organizationSchema, socialImage } from "./seo";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -16,11 +19,14 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://fastlinkremote.com"),
-
-  title: {
-    default: "FastLink Remote | Silicon Valley Remote Hands Services",
-    template: "%s | FastLink Remote",
+  applicationName: "FastLink Remote",
+  icons: {
+    icon: [{ url: "/brand/fastlink-icon.png", type: "image/png", sizes: "256x256" }],
+    shortcut: "/brand/fastlink-icon.png",
+    apple: [{ url: "/brand/fastlink-icon.png", type: "image/png", sizes: "256x256" }],
   },
+
+  title: "FastLink Remote | Silicon Valley Remote Hands Services",
 
   description:
   "Professional Remote Hands and Smart Hands services in Silicon Valley data centers. Rack & Stack, Receiving & Shipping, GPU Deployment, Hardware Replacement, Emergency Support and Data Center Logistics across San Jose, Santa Clara, Sunnyvale and Milpitas.",
@@ -51,7 +57,10 @@ export const metadata: Metadata = {
     siteName: "FastLink Remote",
     locale: "en_US",
     type: "website",
+    images: [socialImage],
   },
+
+  twitter: { card: "summary_large_image", images: [socialImage] },
 
   robots: {
     index: true,
@@ -59,20 +68,22 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const language = (await headers()).get("x-fastlink-locale") === "zh-CN" ? "zh-CN" : "en";
   return (
     <html
-      lang="en"
+      lang={language}
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-[#050816] text-white">
+      <StructuredData data={organizationSchema} />
       <Script
   async
-  src="https://www.googletagmanager.com/gtag/js?id=G-TJ7DMM5ESZ"
+  src="https://www.googletagmanager.com/gtag/js?id=G-J770MSEESZ"
 />
 
 <Script id="google-analytics">
@@ -80,7 +91,7 @@ export default function RootLayout({
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-TJ7DMM5ESZ');
+    gtag('config', 'G-J770MSEESZ');
   `}
 </Script>
 
@@ -90,129 +101,7 @@ export default function RootLayout({
     {children}
   </main>
 
-  {/* Footer */}
-        <footer className="border-t border-cyan-400/10 bg-[#030712]">
-
-          <div className="max-w-7xl mx-auto px-6 py-16">
-
-            <div className="grid md:grid-cols-[1.5fr_1fr_1fr_1fr] gap-12">
-
-              {/* Company */}
-              
-<div>
-
-  <img
-    src="/header.png"
-    alt="FastLink Remote"
-    className="h-24 w-auto"
-  />
-
-  <p className="mt-6 text-gray-400 leading-8 max-w-xs">
-  Silicon Valley Remote Hands &
-  Smart Hands Services for global customers.
-</p>
-
-<p className="mt-4 text-gray-500 text-sm leading-7 max-w-xs">
-  Rack & Stack • Smart Hands • GPU Deployment •
-  Logistics • Emergency Support
-</p>
-
-</div>
-
-              {/* Services */}
-              <div>
-
-                <h4 className="font-bold text-white mb-4">
-                  Services
-                </h4>
-
-                <ul className="space-y-2 text-gray-400">
-
-                  <li>Rack & Stack</li>
-                  <li>Receiving & Shipping</li>
-                  <li>GPU Deployment</li>
-                  <li>Emergency Support</li>
-
-                </ul>
-
-              </div>
-
-              {/* Coverage */}
-              <div>
-
-  <h4 className="font-bold text-white mb-4">
-    Coverage
-  </h4>
-
-  <ul className="space-y-3 text-gray-400">
-
-    <li>
-      <a href="/coverage" className="hover:text-cyan-400">
-        San Jose
-      </a>
-    </li>
-
-    <li>
-      <a href="/coverage" className="hover:text-cyan-400">
-        Santa Clara
-      </a>
-    </li>
-
-    <li>
-      <a href="/coverage" className="hover:text-cyan-400">
-        Silicon Valley
-      </a>
-    </li>
-
-    <li>
-      <a href="/coverage" className="hover:text-cyan-400">
-        Bay Area
-      </a>
-    </li>
-
-  </ul>
-
-</div>
-
-              {/* Contact */}
-              <div>
-
-                <h4 className="font-bold text-white mb-4">
-                  Contact
-                </h4>
-
-                <ul className="space-y-2 text-gray-400">
-
-                  <li>Email:</li>
-                  <li>sales@fastlinkremote.com</li>
-
-                  <li className="pt-3">
-                    WhatsApp:
-                  </li>
-
-                  <li>Coming Soon</li>
-
-                </ul>
-
-              </div>
-
-            </div>
-
-            <div className="mt-12 pt-8 border-t border-cyan-400/10 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
-
-              <div>
-                © 2026 FastLink Remote. All Rights Reserved.
-              </div>
-
-              <div className="mt-4 md:mt-0">
-                Professional • Efficient • Reliable
-              </div>
-
-            </div>
-
-          </div>
-
-        </footer>
+  <Footer />
 
       </body>
     </html>

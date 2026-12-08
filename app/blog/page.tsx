@@ -1,3 +1,12 @@
+import backdrop from "@/app/components/SubpageBackdrop.module.css";
+import { pageMetadata } from "@/app/seo";
+
+export const metadata = pageMetadata({
+  title: "Data Center Resource Center | FastLink Remote",
+  description: "Practical guides to Silicon Valley Remote Hands, GPU deployment, rack and stack, and data center logistics.",
+  path: "/blog", otherPath: "/zh/blog", locale: "en",
+});
+
 export default function BlogPage() {
   const posts = [
     {
@@ -33,7 +42,7 @@ export default function BlogPage() {
   ];
 
   return (
-    <main className="min-h-screen bg-[#050816] text-white">
+    <main className={`min-h-screen bg-[#050816] text-white ${backdrop.subpage}`}>
 
       {/* Hero */}
       <section className="border-b border-cyan-400/10">

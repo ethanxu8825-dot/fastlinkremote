@@ -1,116 +1,42 @@
+import type { Metadata } from "next";
+import { ServerRackNav } from "../components/ServerRackNav";
+import styles from "../home.module.css";
+import { StructuredData, websiteSchema } from "../seo";
+
+export const metadata: Metadata = {
+  title: "美国硅谷机房远程运维与现场支持 | FastLink Remote",
+  description: "FastLink Remote 立足美国加州圣何塞，为全球团队提供硅谷数据中心 Remote Hands、服务器上下架及 GPU 部署等专业现场支持。",
+  keywords: ["美国机房远程运维", "美国数据中心运维", "圣何塞机房运维", "硅谷数据中心", "美国服务器上下架", "美国 GPU 服务器部署", "Remote Hands", "Smart Hands"],
+  alternates: { canonical: "/zh", languages: { en: "/en", "zh-CN": "/zh", "x-default": "/" } },
+  openGraph: {
+    title: "美国硅谷机房远程运维与现场支持 | FastLink Remote",
+    description: "美国硅谷数据中心现场支持、服务器上下架与 GPU 部署服务。",
+    url: "/zh", siteName: "FastLink Remote", locale: "zh_CN", type: "website",
+    images: ["/images/hero/rack-default.webp"],
+  },
+  twitter: { card: "summary_large_image" },
+};
+
 export default function ChineseHome() {
-return (<main className="min-h-screen bg-[#050816] text-white overflow-hidden">
-
-  <section className="relative overflow-hidden">
-
-    <div className="absolute inset-0">
-      <img
-        src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=2400&auto=format&fit=crop"
-        alt="Data Center"
-        className="w-full h-full object-cover opacity-25"
-      />
-      <div className="absolute inset-0 bg-[#050816]/85" />
-    </div>
-
-    <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,#00d9ff22,transparent_40%)]" />
-
-    <div className="relative z-10 max-w-7xl mx-auto px-6 pt-20 pb-16 grid lg:grid-cols-2 gap-16 items-start">
-
-      <div>
-
-        <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-5 py-2 text-sm text-cyan-300 mb-8">
-          🇺🇸 美国硅谷机房远程运维服务
+  return (
+    <main className={`home-console ${styles.root}`}>
+      <StructuredData data={websiteSchema} />
+      <section className={styles.content} aria-labelledby="home-title">
+        <div className={`${styles.heroCopy} ${styles.heroCopyChinese}`}>
+          <h1 id="home-title" className={`${styles.heroTitle} ${styles.heroTitleChinese}`}>
+            远程助手 精益求精
+          </h1>
+          <p className={styles.description}>
+            立足美国加州硅谷圣何塞，为全球团队提供专业、可靠、高效的现场远程支持。
+          </p>
+          <div className={styles.heroActions} aria-label="主要服务入口">
+            <a className={styles.heroActionPrimary} href="/zh/contact">获取报价 <span aria-hidden="true">→</span></a>
+            <a className={styles.heroActionSecondary} href="/zh/services">查看服务 <span aria-hidden="true">→</span></a>
+          </div>
         </div>
 
-        <h1 className="text-6xl lg:text-7xl font-black leading-tight">
-
-          <span className="block text-white">
-            美国机房
-          </span>
-
-          <span className="block text-cyan-400">
-            远程运维服务
-          </span>
-
-        </h1>
-
-        <div className="mt-8 text-xl text-cyan-300 font-semibold">
-          Remote Hands · Smart Hands · GPU部署
-        </div>
-
-        <p className="mt-10 text-xl text-gray-300 leading-10 max-w-2xl">
-
-          FastLink Remote 专注于美国硅谷地区数据中心现场运维服务。
-
-          为中国及全球客户提供设备上架（Rack & Stack）、
-          收货验货（Receiving & Shipping）、
-          GPU服务器部署、远程协助（Remote Hands）、
-          Smart Hands、故障排查、硬件更换、
-          综合布线以及紧急现场支持服务。
-
-        </p>
-
-        <div className="mt-12 flex flex-wrap gap-5">
-
-          <a
-            href="/zh/contact"
-            className="inline-flex items-center justify-center bg-cyan-400 hover:bg-cyan-300 text-black px-10 py-5 rounded-3xl font-bold transition"
-          >
-            提交服务请求 →
-          </a>
-
-          <a
-            href="/zh/services"
-            className="inline-flex items-center justify-center border border-cyan-400/20 px-10 py-5 rounded-3xl hover:border-cyan-400 hover:text-cyan-400 transition"
-          >
-            查看服务 →
-          </a>
-
-        </div>
-
-      </div>
-
-      <div className="rounded-[40px] border border-cyan-400/20 bg-[#0b1229]/80 backdrop-blur-2xl p-10">
-
-        <h3 className="text-4xl font-black">
-          服务内容
-        </h3>
-
-        <div className="mt-8 grid gap-4">
-
-          <div className="rounded-2xl border border-cyan-400/10 p-5">
-            🗄️ 设备上架（Rack & Stack）
-          </div>
-
-          <div className="rounded-2xl border border-cyan-400/10 p-5">
-            📦 收货、验货、发货
-          </div>
-
-          <div className="rounded-2xl border border-cyan-400/10 p-5">
-            ⚡ GPU服务器部署
-          </div>
-
-          <div className="rounded-2xl border border-cyan-400/10 p-5">
-            🔧 故障排查与维护
-          </div>
-
-          <div className="rounded-2xl border border-cyan-400/10 p-5">
-            🔌 综合布线与理线
-          </div>
-
-          <div className="rounded-2xl border border-cyan-400/10 p-5">
-            🚨 24/7 紧急支持
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </section>
-
-</main>
-
-)
+        <ServerRackNav locale="zh" />
+      </section>
+    </main>
+  );
 }

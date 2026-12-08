@@ -1,8 +1,9 @@
 import Link from "next/link";
+import backdrop from "@/app/components/SubpageBackdrop.module.css";
 
 export default function ContactSuccessPage() {
   return (
-    <main className="min-h-screen bg-[#050816] text-white flex items-center justify-center">
+    <main className={`min-h-screen bg-[#050816] text-white flex items-center justify-center ${backdrop.subpage}`}>
 
       <div className="max-w-3xl mx-auto px-6 text-center">
 
@@ -27,7 +28,7 @@ export default function ContactSuccessPage() {
         <div className="mt-12 flex flex-wrap justify-center gap-4">
 
           <Link
-            href="/"
+            href="/en"
             className="bg-cyan-400 text-black px-8 py-4 rounded-2xl font-bold hover:bg-cyan-300 transition"
           >
             Return Home
@@ -47,3 +48,6 @@ export default function ContactSuccessPage() {
     </main>
   )
 }
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { robots: { index: false, follow: false } };

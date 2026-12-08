@@ -1,0 +1,159 @@
+.page {
+  position: relative;
+  isolation: isolate;
+  background-color: #050b16;
+}
+
+.subpage {
+  position: relative;
+  isolation: isolate;
+}
+
+.subpage > * {
+  position: relative;
+  z-index: 1;
+}
+
+.subpage::before,
+.subpage::after {
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 auto;
+  height: min(58rem, 100vh);
+  content: "";
+  pointer-events: none;
+}
+
+.subpage::before {
+  background:
+    radial-gradient(ellipse 38% 57% at 91% 17%, rgb(9 112 169 / 0.26), transparent 100%),
+    radial-gradient(ellipse 31% 44% at 69% 67%, rgb(11 66 111 / 0.14), transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 58%, transparent 100%);
+  transform-origin: 86% 24%;
+  animation: ambientGlow 18s ease-in-out infinite alternate;
+}
+
+.subpage::after {
+  opacity: 0.5;
+  background: url("/images/subpage-infrastructure.svg") right 0 top -9rem / cover no-repeat;
+  mask-image: radial-gradient(ellipse 65% 75% at 88% 25%, #000 15%, transparent 100%);
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 38% 57% at 91% 17%, rgb(9 112 169 / 0.26), transparent 100%),
+    radial-gradient(ellipse 31% 44% at 69% 67%, rgb(11 66 111 / 0.14), transparent 100%),
+    radial-gradient(ellipse 35% 48% at 3% 97%, rgb(11 55 93 / 0.12), transparent 100%),
+    linear-gradient(140deg, #071321, #030914 66%, #07111d);
+}
+
+.hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.hero::before,
+.hero::after {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+}
+
+.hero::before {
+  background:
+    radial-gradient(ellipse 24% 35% at 87% 23%, rgb(36 149 196 / 0.14), transparent 100%),
+    repeating-linear-gradient(90deg, transparent 0 7.95rem, rgb(88 170 212 / 0.038) 8rem 8.04rem),
+    repeating-linear-gradient(0deg, transparent 0 7.95rem, rgb(88 170 212 / 0.028) 8rem 8.04rem);
+  mask-image: radial-gradient(ellipse 44% 68% at 86% 28%, #000 0%, transparent 88%);
+  transform-origin: 86% 24%;
+  animation: ambientGlow 18s ease-in-out infinite alternate;
+}
+
+.hero::after {
+  opacity: 0.5;
+  background: url("/images/subpage-infrastructure.svg") right center / cover no-repeat;
+  background-position: right 0 top -9rem;
+  mask-image: linear-gradient(90deg, transparent 37%, #000 75%);
+}
+
+.coverageHero::after {
+  opacity: 0.5;
+  background-position: right center;
+}
+
+.sectionEdge {
+  background-image:
+    radial-gradient(ellipse 31rem 16rem at 95% 3%, rgb(13 89 134 / 0.11), transparent 82%),
+    radial-gradient(ellipse 18rem 12rem at 7% 94%, rgb(9 66 111 / 0.055), transparent 88%);
+  background-repeat: no-repeat;
+}
+
+@keyframes ambientGlow {
+  from {
+    opacity: 0.7;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  to {
+    opacity: 0.86;
+    transform: translate3d(-1%, 1%, 0) scale(1.025);
+  }
+}
+
+@media (max-width: 760px) {
+  .subpage::before,
+  .subpage::after {
+    height: 35rem;
+  }
+
+  .subpage::before {
+    opacity: 0.28;
+    animation: none;
+  }
+
+  .subpage::after {
+    opacity: 0.13;
+    background-position: right -16rem top 0;
+    background-size: 42rem auto;
+    mask-image: linear-gradient(180deg, #000 0%, transparent 46%);
+  }
+
+  .hero {
+    background:
+      radial-gradient(ellipse 60% 25% at 100% 9%, rgb(9 103 151 / 0.12), transparent 100%),
+      linear-gradient(140deg, #071321, #030914 72%, #07111d);
+  }
+
+  .hero::before {
+    opacity: 0.28;
+    mask-image: radial-gradient(ellipse 66% 23% at 100% 10%, #000, transparent 85%);
+    animation: none;
+  }
+
+  .hero::after {
+    opacity: 0.13;
+    background-position: right -16rem top 0;
+    background-size: 42rem auto;
+    mask-image: linear-gradient(180deg, #000 0%, transparent 46%);
+  }
+
+  .coverageHero::after {
+    opacity: 0.13;
+  }
+
+  .sectionEdge {
+    background-image: radial-gradient(ellipse 19rem 10rem at 100% 0%, rgb(12 91 139 / 0.065), transparent 85%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .subpage::before,
+  .hero::before {
+    animation: none;
+  }
+}

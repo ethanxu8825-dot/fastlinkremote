@@ -1,26 +1,15 @@
 import type { Metadata } from "next";
+import backdrop from "@/app/components/SubpageBackdrop.module.css";
+import { pageMetadata } from "@/app/seo";
 
-export const metadata: Metadata = {
-  title:
-    "How to Find Remote Hands Services in Silicon Valley | FastLink Remote",
-
-  description:
-    "Professional Remote Hands and Smart Hands services in Silicon Valley including San Jose, Santa Clara, Sunnyvale and Milpitas.",
-
-  keywords: [
-    "remote hands",
-    "smart hands",
-    "silicon valley",
-    "san jose",
-    "santa clara",
-    "rack and stack",
-    "receiving and shipping",
-    "gpu deployment",
-  ],
-};
+export const metadata: Metadata = pageMetadata({
+  title: "How to Find Remote Hands Services in Silicon Valley | FastLink Remote",
+  description: "How to evaluate Remote Hands and Smart Hands support in San Jose, Santa Clara and other Silicon Valley data centers.",
+  path: "/blog/HTFRMT", locale: "en",
+});
 export default function ArticlePage() {
   return (
-    <main className="min-h-screen bg-[#050816] text-white">
+    <main className={`min-h-screen bg-[#050816] text-white ${backdrop.subpage}`}>
 
       <article className="max-w-4xl mx-auto px-6 py-20">
 
@@ -86,7 +75,7 @@ export default function ArticlePage() {
           </h2>
 
           <ul className="list-disc ml-8 space-y-2">
-            <li>30 Minute Average Response</li>
+            <li>Local On-Site Coordination</li>
             <li>7x24 Emergency Support</li>
             <li>Chinese & English Support</li>
             <li>Local Silicon Valley Presence</li>
@@ -105,15 +94,15 @@ export default function ArticlePage() {
             Remote Hands and Smart Hands services.
           </p>
 
-          <div className="mt-8 flex gap-4">
+          <div className="mt-8 flex flex-wrap gap-4">
 
-            <button className="bg-cyan-400 text-black px-8 py-4 rounded-2xl font-bold">
-              Submit Ticket
-            </button>
+            <a href="/contact" className="bg-cyan-400 text-black px-8 py-4 rounded-2xl font-bold">
+              Get a Quote
+            </a>
 
-            <button className="border border-cyan-400/20 px-8 py-4 rounded-2xl">
-              Contact Us
-            </button>
+            <a href="/services" className="border border-cyan-400/20 px-8 py-4 rounded-2xl">
+              View Services
+            </a>
 
           </div>
 

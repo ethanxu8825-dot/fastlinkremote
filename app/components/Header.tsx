@@ -1,105 +1,54 @@
-'use client'
+"use client";
 
-import { usePathname } from 'next/navigation'
+import Link from "next/link";
+import Image from "next/image";
+import { usePathname } from "next/navigation";
+import { RackTopNav } from "./RackTopNav";
 
 export default function Header() {
-
-  const pathname = usePathname()
-  const isChinese = pathname.startsWith('/zh')
-
+  const pathname = usePathname();
+  const isChinese = pathname.startsWith("/zh");
+  const englishPath = isChinese ? pathname.replace(/^\/zh(?=\/|$)/, "") || "/en" : "/en";
+  const chinesePath = pathname === "/en" || pathname === "/"
+    ? "/zh"
+    : pathname.startsWith("/services/")
+      ? "/zh/services"
+      : pathname.startsWith("/blog/")
+        ? "/zh/blog"
+      : pathname === "/contact-success"
+        ? "/zh/contact"
+        : `/zh${pathname}`;
   return (
-    <header className="sticky top-0 z-50 border-b border-cyan-400/10 backdrop-blur-xl bg-[#050816]/95">
-
-      <div className="max-w-[1400px] mx-auto px-6 py-1 flex items-center justify-between">
-
-        {/* Logo */}
-        <a
-          href={isChinese ? "/zh" : "/"}
-          className="flex items-center"
-        >
-          <img
-            src="/header.png"
+    <header className="site-header">
+      <div className="site-header__inner">
+        <Link className="site-header__home" href={isChinese ? "/zh" : "/en"} aria-label={isChinese ? "FastLink Remote 首页" : "FastLink Remote home"}>
+          <Image
+            src="/brand/fastlink-logo-header.png"
             alt="FastLink Remote"
-            className="h-[100px] w-auto"
+            width={2172}
+            height={724}
+            sizes="(max-width: 460px) 164px, (max-width: 760px) 192px, 220px"
+            className="site-header__logo"
+            loading="eager"
           />
-        </a>
+        </Link>
 
-        {/* Navigation */}
-        <nav className="hidden lg:flex items-center gap-8 text-sm text-gray-300">
+        <div className="site-header__nav">
+          <RackTopNav locale={isChinese ? "zh" : "en"} />
+        </div>
 
-          <a
-            href={isChinese ? "/zh" : "/"}
-            className="hover:text-cyan-400"
-          >
-            {isChinese ? "首页" : "Home"}
-          </a>
-
-          <a
-            href={isChinese ? "/zh/services" : "/services"}
-            className="hover:text-cyan-400"
-          >
-            {isChinese ? "服务项目" : "Services"}
-          </a>
-
-          <a
-            href={isChinese ? "/zh/coverage" : "/coverage"}
-            className="hover:text-cyan-400"
-          >
-            {isChinese ? "服务区域" : "Coverage"}
-          </a>
-
-          <a
-            href={isChinese ? "/zh/blog" : "/blog"}
-            className="hover:text-cyan-400"
-          >
-            {isChinese ? "资源中心" : "Resource Center"}
-          </a>
-
-          <a
-            href={isChinese ? "/zh/faq" : "/faq"}
-            className="hover:text-cyan-400"
-          >
-            {isChinese ? "常见问题" : "FAQ"}
-          </a>
-
-          <a
+        <div className="site-header__actions">
+          <Link className="site-header__language" href={isChinese ? englishPath : chinesePath} lang={isChinese ? "en" : "zh-CN"}>
+            {isChinese ? "EN" : "中文"}
+          </Link>
+          <Link
+            className="site-header__ticket"
             href={isChinese ? "/zh/contact" : "/contact"}
-            className="hover:text-cyan-400"
           >
-            {isChinese ? "联系我们" : "Contact"}
-          </a>
-
-          {/* Language Switch */}
-          {isChinese ? (
-            // Full document navigation is intentional for locale switching.
-            // eslint-disable-next-line @next/next/no-html-link-for-pages
-            <a
-              href="/"
-              className="text-cyan-300 hover:text-cyan-400"
-            >
-              EN
-            </a>
-          ) : (
-            <a
-              href="/zh"
-              className="text-cyan-300 hover:text-cyan-400"
-            >
-              中文
-            </a>
-          )}
-
-        </nav>
-
-        {/* Right Button */}
-        <a
-          href={isChinese ? "/zh/contact" : "/contact"}
-          className="bg-cyan-400 hover:bg-cyan-300 text-black px-6 py-3 rounded-2xl font-semibold transition"
-        >
-          {isChinese ? "提交需求" : "Submit Ticket"}
-        </a>
-
+            {isChinese ? "获取报价" : "Get a Quote"} <span aria-hidden="true">→</span>
+          </Link>
+        </div>
       </div>
-
     </header>
-  )
+  );
 }

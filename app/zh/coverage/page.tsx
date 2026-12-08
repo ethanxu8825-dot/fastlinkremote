@@ -1,8 +1,18 @@
+import backdrop from "@/app/components/SubpageBackdrop.module.css";
+import { pageMetadata } from "@/app/seo";
+
+export const metadata = pageMetadata({
+  title: "硅谷数据中心服务覆盖范围 | FastLink Remote",
+  description: "FastLink Remote 覆盖美国加州圣何塞、圣克拉拉、桑尼维尔及周边地区，为数据中心提供现场工程师支持与远程运维服务。",
+  path: "/zh/coverage", otherPath: "/coverage", locale: "zh",
+  keywords: ["圣何塞机房运维", "硅谷数据中心", "美国机房代维"],
+});
+
 export default function ChineseCoveragePage() {
   return (
-    <main className="min-h-screen bg-[#050816] text-white">
+    <main className={`min-h-screen text-white ${backdrop.page}`}>
 
-      <section className="border-b border-cyan-400/10">
+      <section className={`border-b border-cyan-400/10 ${backdrop.hero} ${backdrop.coverageHero}`}>
         <div className="max-w-7xl mx-auto px-6 py-24">
 
           <div className="inline-flex items-center px-4 py-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 text-cyan-300 text-sm">
@@ -24,29 +34,29 @@ export default function ChineseCoveragePage() {
         </div>
       </section>
 
-      <section>
+      <section className={backdrop.sectionEdge}>
         <div className="max-w-7xl mx-auto px-6 py-20">
 
           <div className="grid md:grid-cols-2 gap-8">
 
             <div className="rounded-3xl border border-cyan-400/10 bg-[#0b1229]/80 p-8">
               <h2 className="text-3xl font-black">San Jose</h2>
-              <p className="mt-4 text-gray-300">服务器部署、Remote Hands、紧急支持。</p>
+              <p className="mt-4 text-gray-300">圣何塞是硅谷核心数据中心市场之一，FastLink 可为当地及周边数据中心提供现场工程师支持。</p>
             </div>
 
             <div className="rounded-3xl border border-cyan-400/10 bg-[#0b1229]/80 p-8">
               <h2 className="text-3xl font-black">Santa Clara</h2>
-              <p className="mt-4 text-gray-300">GPU服务器部署、机柜安装与运维支持。</p>
+              <p className="mt-4 text-gray-300">圣克拉拉聚集大量数据中心和基础设施，是 FastLink 在硅谷重点覆盖的服务区域之一。</p>
             </div>
 
             <div className="rounded-3xl border border-cyan-400/10 bg-[#0b1229]/80 p-8">
               <h2 className="text-3xl font-black">Sunnyvale</h2>
-              <p className="mt-4 text-gray-300">收货验货、发货及现场服务。</p>
+              <p className="mt-4 text-gray-300">桑尼维尔位于硅谷核心区域，可协调周边数据中心的现场支持需求。</p>
             </div>
 
             <div className="rounded-3xl border border-cyan-400/10 bg-[#0b1229]/80 p-8">
               <h2 className="text-3xl font-black">Milpitas</h2>
-              <p className="mt-4 text-gray-300">设备更换、故障排查与Smart Hands支持。</p>
+              <p className="mt-4 text-gray-300">米尔皮塔斯连接圣何塞与东湾，是 FastLink 湾区现场支持覆盖的重要区域。</p>
             </div>
 
           </div>

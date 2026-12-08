@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import backdrop from "@/app/components/SubpageBackdrop.module.css";
+import { StructuredData, siteUrl, socialImage } from "@/app/seo";
 
 export const metadata: Metadata = {
   title: "Rack & Stack Services in Silicon Valley | FastLink Remote",
@@ -29,9 +31,11 @@ export const metadata: Metadata = {
     siteName: "FastLink Remote",
     locale: "en_US",
     type: "website",
+    images: [socialImage],
   },
   twitter: {
     card: "summary_large_image",
+    images: [socialImage],
     title: "Rack & Stack Services in Silicon Valley | FastLink Remote",
     description:
       "Professional server, storage, switch and PDU installation for Silicon Valley data centers.",
@@ -39,7 +43,7 @@ export const metadata: Metadata = {
 };
 
 const heroStats = [
-  { label: "Typical Response", value: "30 Minutes" },
+  { label: "Engineer Support", value: "Local" },
   { label: "Coverage", value: "Silicon Valley" },
   { label: "Emergency Support", value: "24/7" },
   { label: "Photo Documentation", value: "Included" },
@@ -59,7 +63,7 @@ const advantages = [
     desc: "Clear installation photos and notes help remote teams verify completed work.",
   },
   {
-    title: "30 Minute Response",
+    title: "Local Coordination",
     desc: "Fast coordination for urgent Silicon Valley rack and stack requests.",
   },
 ];
@@ -342,7 +346,8 @@ function SectionHeading({
 
 export default function RackAndStackPage() {
   return (
-    <main className="min-h-screen overflow-hidden bg-[#050816] text-white">
+    <main className={`min-h-screen overflow-hidden bg-[#050816] text-white ${backdrop.subpage}`}>
+      <StructuredData data={{ "@context": "https://schema.org", "@type": "Service", name: "Rack & Stack Services", description: metadata.description, provider: { "@type": "Organization", name: "FastLink Remote", url: siteUrl }, areaServed: "Silicon Valley, California", url: `${siteUrl}/services/rack-and-stack` }} />
       <section className="relative border-b border-cyan-400/10">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,#00d9ff22,transparent_34%),radial-gradient(circle_at_bottom_right,#155e7526,transparent_34%)]" />
         <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-cyan-300/40 to-transparent" />
@@ -372,7 +377,7 @@ export default function RackAndStackPage() {
                 href="/contact"
                 className="inline-flex items-center justify-center rounded-2xl bg-cyan-400 px-8 py-4 font-bold text-black shadow-[0_0_36px_#00d9ff33] transition hover:-translate-y-0.5 hover:bg-cyan-300"
               >
-                Request Service
+                Get a Quote
               </a>
 
               <a
@@ -557,7 +562,7 @@ export default function RackAndStackPage() {
                   href="/contact"
                   className="mt-7 inline-flex items-center font-bold text-cyan-300 transition group-hover:text-cyan-200"
                 >
-                  Learn More <span className="ml-2">-&gt;</span>
+                  Request Service <span className="ml-2">-&gt;</span>
                 </a>
               </article>
             ))}
@@ -731,13 +736,13 @@ export default function RackAndStackPage() {
               deployments.
             </p>
             <p className="mt-5 text-lg font-bold text-cyan-300">
-              Typical response within 30 minutes.
+              Contact us to confirm availability and scheduling.
             </p>
             <a
               href="/contact"
               className="mt-10 inline-flex items-center justify-center rounded-2xl bg-cyan-400 px-9 py-4 font-bold text-black shadow-[0_0_36px_#00d9ff33] transition hover:-translate-y-0.5 hover:bg-cyan-300"
             >
-              Request Rack & Stack Service
+              Get a Quote
             </a>
           </div>
         </div>

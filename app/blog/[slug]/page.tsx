@@ -1,3 +1,7 @@
+import backdrop from "@/app/components/SubpageBackdrop.module.css";
+import { notFound } from "next/navigation";
+import { pageMetadata } from "@/app/seo";
+
 type Params = Promise<{ slug: string }>;
 
 const articles: Record<
@@ -61,6 +65,22 @@ const articles: Record<
   },
 };
 
+export function generateStaticParams() {
+  return Object.keys(articles).filter((slug) => slug !== "HTFRMT").map((slug) => ({ slug }));
+}
+
+export async function generateMetadata({ params }: { params: Params }) {
+  const { slug } = await params;
+  const article = articles[slug];
+  if (!article) return { robots: { index: false, follow: false } };
+  return pageMetadata({
+    title: `${article.title} | FastLink Remote`,
+    description: article.content[0],
+    path: `/blog/${slug}`,
+    locale: "en",
+  });
+}
+
 export default async function ArticlePage({
   params,
 }: {
@@ -70,16 +90,10 @@ export default async function ArticlePage({
 
   const article = articles[slug];
 
-  if (!article) {
-    return (
-      <main className="min-h-screen bg-[#050816] text-white flex items-center justify-center">
-        <h1 className="text-4xl font-bold">Article Not Found</h1>
-      </main>
-    );
-  }
+  if (!article) notFound();
 
   return (
-    <main className="min-h-screen bg-[#050816] text-white">
+    <main className={`min-h-screen bg-[#050816] text-white ${backdrop.subpage}`}>
 
       <article className="max-w-4xl mx-auto px-6 pt-32 pb-20">
 
@@ -115,7 +129,7 @@ export default async function ArticlePage({
             href="/contact"
             className="inline-block mt-8 bg-cyan-400 text-black px-8 py-4 rounded-2xl font-bold"
           >
-            Submit Ticket
+            Get a Quote
           </a>
 
         </div>
